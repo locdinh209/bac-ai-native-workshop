@@ -1,5 +1,7 @@
 # Workshop: AI-Native SDLC for Logistics Data Analytics Pipelines
 
+🔗 **Website Xem Hướng Dẫn Trực Tiếp**: [Mở Bản Đồ Thực Hành (Live Web App)](https://raw.githack.com/locdinh209/bac-ai-native-workshop/main/index.html)
+
 Welcome! This repository contains the hands-on materials, mock datasets, and starter code for the **AI-Native SDLC for Data Analytics Pipelines Workshop**. 
 
 This workshop is tailored for **Logistics Business Users, PMs, and Operations Analysts**. Its goal is to show you how to transition from fragmented, manual copy-paste prompting (e.g., using ChatGPT or Copilot in isolated tabs) into a **connected, automated, and secure software development lifecycle (SDLC)** powered by **NotebookLM**, **Google Colab**, and **Antigravity**.
@@ -50,8 +52,8 @@ Please complete these steps before the workshop starts:
 
 1.  **Clone this Repository**:
     ```bash
-    git clone https://github.com/harrydinh/NotebookLMxGoogleColabxAntigravity.git
-    cd NotebookLMxGoogleColabxAntigravity
+    git clone https://github.com/locdinh209/bac-ai-native-workshop.git
+    cd bac-ai-native-workshop
     ```
 2.  **Verify Google Accounts**: Ensure you have active Google accounts to use Google Colab and NotebookLM.
 3.  **Run Pre-work Notebook**:
