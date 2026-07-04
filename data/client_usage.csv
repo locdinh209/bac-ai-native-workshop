@@ -1,0 +1,11 @@
+client_id,client_name,contact_email,monthly_shipments,failed_shipments,on_time_delivery_rate,contract_status
+LGC_001,An Dong Fashion,operations@andong.com,150,4,0.88,Active
+LGC_002,Viet Hoa Electronics,logistics@viethoa.vn,320,15,0.81,Active
+LGC_003,Saigon Seafood,shipping@saigonseafood.com.vn,90,12,0.72,Active
+LGC_004,Binh Duong Furniture,supplychain@bdfurniture.com,210,2,0.96,Active
+LGC_005,Dong Nai Shoes,logistics@dongnaishoes.vn,450,22,0.84,Active
+LGC_006,Mekong Rice,shipping@mekongrice.com.vn,80,1,0.94,Active
+LGC_007,Hanoi Pharma,distrib@hanoipharma.vn,110,9,0.78,Active
+LGC_008,Tay Nguyen Coffee,supply@taynguyencoffee.com,280,3,0.92,Active
+LGC_009,Vinh Long Fruit,logistics@vinhlongfruit.com,60,6,0.7,Active
+LGC_010,Da Nang Steel,transport@danangsteel.vn,130,2,0.95,Active

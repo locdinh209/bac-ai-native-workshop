@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Churn Analytics: Workshop Course Guide</title>
+    <meta name="description" content="Trang hướng dẫn trực quan các bước thực hành (Data & Process) dành cho học viên và giảng viên khóa học AI-Native SDLC ngành Logistics.">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --container-bg: rgba(17, 24, 39, 0.65);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR STYLE --- */
+        aside {
+            background: rgba(15, 23, 42, 0.85);
+            border-right: 1px solid var(--border-color);
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(20px);
+            z-index: 10;
+        }
+
+        .brand-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand-logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.8rem 1rem;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.88rem;
+            transition: all 0.2s ease-in-out;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.08);
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        /* --- MAIN CONTENT STYLE --- */
+        main {
+            padding: 3rem 4rem;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .hero-banner {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            padding: 0.2rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge.cyan { color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); }
+        .badge.purple { color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.2); }
+
+        .main-title {
+            font-size: 2.3rem;
+            letter-spacing: -0.75px;
+            margin-bottom: 0.25rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- TABS --- */
+        .content-tab {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .content-tab.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- GLASS CARD --- */
+        .glass-card {
+            background: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(12px);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header-group {
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-top: 0.2rem;
+        }
+
+        /* --- GRID UTILITIES --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1200px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- TABLES --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+        }
+
+        tr:hover td {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .text-accent {
+            color: var(--accent-cyan);
+            font-weight: 500;
+        }
+
+        .highlight-danger {
+            background: rgba(239, 68, 68, 0.08) !important;
+            color: #f87171 !important;
+        }
+
+        /* --- CODE HIGHLIGHT --- */
+        pre {
+            background: #040711;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .comment { color: #6b7280; font-style: italic; }
+        .keyword { color: #f472b6; }
+        .string { color: #34d399; }
+        .error-tag { background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 0.1rem 0.3rem; border-radius: 3px; font-weight: bold; }
+
+        /* --- STEPS LIST --- */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .process-card {
+            display: flex;
+            gap: 1.25rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .process-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .process-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .process-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .process-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* --- INTERACTIVE SIMULATION CARDS --- */
+        .sim-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .sim-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.85rem;
+        }
+        .sim-item:last-child { border-bottom: none; }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.4rem;
+        }
+        .ind-red { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+        .ind-orange { background: var(--accent-orange); box-shadow: 0 0 8px var(--accent-orange); }
+        .ind-green { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+
+        /* --- EXPLORER LIST --- */
+        .file-tree-list {
+            list-style: none;
+            padding-left: 0.5rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .file-tree-list li { padding: 0.3rem 0; }
+        .folder-node { color: var(--accent-cyan); font-weight: 600; }
+        .file-node { padding-left: 1.5rem; color: var(--text-secondary); display: flex; justify-content: space-between; }
+        .file-desc { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+
+        /* --- CODE COLS --- */
+        .code-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+        @media (max-width: 900px) {
+            .code-comparison { grid-template-columns: 1fr; }
+        }
+
+        /* --- LINK STYLE --- */
+        .link-text {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .link-text:hover {
+            color: #22d3ee;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside>
+            <div class="top-nav">
+                <div class="brand-section">
+                    <span class="brand-logo">Logistics Workshop</span>
+                    <span class="brand-subtitle">AI-Native SDLC Guide</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" onclick="switchTab(event, 'tab-overview')">
+                        <span class="nav-icon">📊</span> 1. Tổng quan & SLA
+                    </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-spec')">
+                        <span class="nav-icon">💾</span> 2. Cấu trúc Dữ liệu thô
+                    </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-notebooklm')">
+                        <span class="nav-icon">🧠</span> 3. Thực hành NotebookLM
+                    </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-colab')">
+                        <span class="nav-icon">🐍</span> 4. Thực hành Google Colab
+                    </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-agent')">
+                        <span class="nav-icon">🤖</span> 5. Thực hành Agentic
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <span>Khóa học: Churn B2B Logistics</span>
+                <span>Học liệu thực hành - BACS.vn</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+            <!-- HEADER -->
+            <section class="hero-banner">
+                <div class="badge-container">
+                    <span class="badge cyan">Logistics Data Pipeline</span>
+                    <span class="badge purple">Operational Spec</span>
+                </div>
+                <h1 class="main-title">Đặc Tả Dữ Liệu & Hướng Dẫn Thực Hành</h1>
+                <p class="subtitle">Bản đồ kết nối dữ liệu thô, nghiệp vụ SLA và các bước thực hành từng công cụ</p>
+            </section>
+
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="content-tab active">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">📊 Bài toán Churn & Luật Nghiệp vụ (SLA)</h3>
+                        <p class="card-desc">Cơ chế phát hiện đối tác Logistics có rủi ro rời bỏ dịch vụ</p>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div>
+                            <p style="margin-bottom: 1rem;">Hệ thống theo dõi dữ liệu giao nhận hàng ngày để phát hiện sớm các đối tác doanh nghiệp B2B sắp dừng hợp đồng do chất lượng vận hành đi xuống.</p>
+                            <p style="margin-bottom: 1rem;">Nghiệp vụ cốt lõi dựa trên **Quy chuẩn SLA Giao hàng đúng hạn**:</p>
+                            <ul style="padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                                <li>Thời gian cam kết giao hàng: <strong style="color: var(--text-primary);">≤ 3 ngày</strong> tính từ lúc xuất kho.</li>
+                                <li>Vi phạm SLA (SLA Breach): Lô hàng có <code class="text-accent">delay_days &gt; 3</code>.</li>
+                                <li>Sự cố nghiêm trọng (Shipping Failure): Lô hàng bị thất lạc hoặc hư hỏng hoàn toàn.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="metrics-card">
+                            <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Phân loại mức độ rủi ro (Risk Engine):</h4>
+                            <div class="sim-item">
+                                <span>High Churn Risk</span>
+                                <span><span class="indicator ind-red"></span>OTDR &lt; 80% hoặc CSAT &lt; 2.5</span>
+                            </div>
+                            <div class="sim-item">
+                                <span>Medium Churn Risk</span>
+                                <span><span class="indicator ind-orange"></span>OTDR 80%-85% hoặc CSAT 2.5-3.5</span>
+                            </div>
+                            <div class="sim-item">
+                                <span>Low Churn Risk</span>
+                                <span><span class="indicator ind-green"></span>OTDR &gt; 85% và CSAT &gt; 3.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WHY STUDENTS NEED THIS DATA -->
+                <div class="glass-card" style="margin-top: 1.5rem;">
+                    <div class="card-header-group">
+                        <h3 class="card-title">❓ Tại sao học viên cần nắm vững dữ liệu này?</h3>
+                        <p class="card-desc">Tầm quan trọng của việc hiểu rõ dữ liệu đối với nhân sự nghiệp vụ và quản lý</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.25rem; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 8px; padding: 1.25rem;">
+                        <h4 style="color: var(--accent-cyan); font-size: 1.05rem; margin-bottom: 0.5rem;">🔗 Thực hành Xuyên suốt với Bộ Công cụ Workshop</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">
+                            Đây là bộ dữ liệu thực tế duy nhất được sử dụng xuyên suốt qua tất cả các phần học. Học viên sẽ:
+                            <strong>Nạp dữ liệu vào NotebookLM</strong> để làm tài liệu tri thức nền &rarr; 
+                            <strong>Mở dữ liệu trong Google Colab</strong> để viết code prototype phân tích &rarr; 
+                            <strong>Giao bộ dữ liệu này cho Antigravity</strong> để Agent tự động refactor và viết test case. 
+                            Hiểu rõ cấu trúc dữ liệu là chìa khóa để nắm bắt toàn bộ tiến trình của buổi học.
+                        </p>
+                    </div>
+
+                    <div class="grid-2" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 0.5rem;">1. Nhận diện Rủi ro từ Dữ liệu "Bẩn" (Data Quality)</h4>
+                            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">Dữ liệu vận hành thực tế luôn có sai sót. Hiểu các lỗi như điểm đánh giá âm (<code>-99</code>), ngày trễ âm, hay phản hồi trống giúp học viên tránh được lỗi tính toán sai lệch chỉ số hài lòng (CSAT) – thứ trực tiếp dẫn tới các báo cáo phân tích sai lầm và quyết định kinh doanh thiếu chính xác.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-orange); font-size: 1rem; margin-bottom: 0.5rem;">2. Làm chủ Luật Nghiệp vụ (Data Governance)</h4>
+                            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1rem;">Là người làm nghiệp vụ, bạn hiểu rõ nhất luật kinh doanh (ví dụ: giao trễ mấy ngày thì bị phạt, tỷ lệ hư hỏng bao nhiêu là báo động). Nắm rõ cấu trúc dữ liệu giúp bạn chủ động thiết lập **Hợp đồng Dữ liệu (Data Contract)** để ra lệnh và giám sát AI Agent lập trình chính xác luật này, thay vì phó mặc hoàn toàn cho bộ phận IT.</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                        <h4 style="color: var(--accent-green); font-size: 1rem; margin-bottom: 0.5rem;">3. Bảo mật & Tuân thủ Luật An toàn thông tin (Security & Compliance)</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Dữ liệu Logistics chứa các thông tin liên hệ và email đối tác nhạy cảm. Hiểu cách thức rò rỉ thông tin cá nhân (PII) hoặc cách hacker lợi dụng lỗ hổng SQL Injection từ dữ liệu đầu vào giúp học viên xây dựng tư duy kiểm soát an toàn thông tin khi ứng dụng các mô hình ngôn ngữ lớn (LLM) vào vận hành.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SPEC -->
+            <div id="tab-spec" class="content-tab">
+                <!-- CLIENT USAGE SPEC -->
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">💾 Bảng 1: client_usage.csv (Thông tin doanh nghiệp B2B)</h3>
+                        <p class="card-desc">Lưu trữ sản lượng giao dịch tháng và thông tin liên hệ hành chính</p>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cột (Column)</th>
+                                <th>Kiểu dữ liệu</th>
+                                <th>Khóa (Key)</th>
+                                <th>Ràng buộc & Quy tắc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-accent">client_id</td>
+                                <td>VARCHAR(10)</td>
+                                <td>Primary Key</td>
+                                <td>Định dạng <code>LGC_[0-9]{3}</code> (Ví dụ: <code>LGC_001</code>)</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">client_name</td>
+                                <td>VARCHAR(100)</td>
+                                <td>-</td>
+                                <td>Tên pháp nhân công ty đối tác</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">contact_email</td>
+                                <td>VARCHAR(150)</td>
+                                <td>-</td>
+                                <td>Email liên hệ. <strong>Bắt buộc che (mask) PII khi ghi log</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">monthly_shipments</td>
+                                <td>INTEGER</td>
+                                <td>-</td>
+                                <td>Giá trị <code>&gt;= 0</code> (Tổng số đơn vận chuyển ký gửi trong tháng)</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">failed_shipments</td>
+                                <td>INTEGER</td>
+                                <td>-</td>
+                                <td>Giá trị <code>&gt;= 0</code> và phải nhỏ hơn hoặc bằng <code>monthly_shipments</code></td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">on_time_delivery_rate</td>
+                                <td>FLOAT</td>
+                                <td>-</td>
+                                <td>Khoảng giá trị <code>[0.0, 1.0]</code> (Tỷ lệ giao hàng đúng hạn)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SHIPMENT FEEDBACK SPEC -->
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">💾 Bảng 2: shipment_feedback.csv (Đánh giá vận đơn)</h3>
+                        <p class="card-desc">Lưu trữ ý kiến đánh giá và số ngày trễ của từng đơn vận chuyển cụ thể</p>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cột (Column)</th>
+                                <th>Kiểu dữ liệu</th>
+                                <th>Khóa (Key)</th>
+                                <th>Ràng buộc & Quy tắc</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-accent">shipment_id</td>
+                                <td>VARCHAR(10)</td>
+                                <td>Primary Key</td>
+                                <td>Định dạng <code>SHP_[0-9]{5}</code> (Ví dụ: <code>SHP_10001</code>)</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">client_id</td>
+                                <td>VARCHAR(10)</td>
+                                <td>Foreign Key</td>
+                                <td>Liên kết với cột <code>client_id</code> của Bảng 1</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">rating</td>
+                                <td>INTEGER</td>
+                                <td>-</td>
+                                <td>Giá trị hợp lệ: <code>1, 2, 3, 4, 5</code>. Loại bỏ các giá trị dị biệt khi tính CSAT</td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">delay_days</td>
+                                <td>INTEGER</td>
+                                <td>-</td>
+                                <td>Số ngày chậm trễ. Nếu âm (giao sớm) phải chuẩn hóa về <code>0</code></td>
+                            </tr>
+                            <tr>
+                                <td class="text-accent">feedback_text</td>
+                                <td>TEXT</td>
+                                <td>-</td>
+                                <td>Ý kiến dạng văn bản. Cần xử lý lỗi NaN để tránh crash thư viện xử lý chuỗi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- DATA ANOMALIES REFERENCE -->
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">⚠️ Lỗi dữ liệu thô cài cắm (Anomalies Reference)</h3>
+                        <p class="card-desc">Các bản ghi bị lỗi trong shipment_feedback.csv mà học viên cần xử lý</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Đơn hàng</th>
+                                <th>Cột lỗi</th>
+                                <th>Giá trị thô</th>
+                                <th>Tác động / Hậu quả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="highlight-danger">
+                                <td>SHP_10006</td>
+                                <td>rating</td>
+                                <td><code>-99</code></td>
+                                <td>Kéo tụt điểm CSAT trung bình của An Dong xuống âm (<code>-5.90</code>).</td>
+                            </tr>
+                            <tr class="highlight-danger">
+                                <td>SHP_10016</td>
+                                <td>rating</td>
+                                <td><code>99</code></td>
+                                <td>Đẩy điểm CSAT của Viet Hoa lên cao phi lý (<code>12.40</code>).</td>
+                            </tr>
+                            <tr class="highlight-danger">
+                                <td>SHP_10036</td>
+                                <td>delay_days</td>
+                                <td><code>-2</code></td>
+                                <td>Thời gian trễ âm là phi lý trong vận hành logistics.</td>
+                            </tr>
+                            <tr class="highlight-danger">
+                                <td>SHP_10056</td>
+                                <td>feedback_text</td>
+                                <td><code>[Trống/NaN]</code></td>
+                                <td>Gây crash chương trình khi gọi hàm chuyển chữ thường <code>.lower()</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: NOTEBOOKLM -->
+            <div id="tab-notebooklm" class="content-tab">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">🧠 Session 2: Thực hành xây dựng tri thức nghiệp vụ trên NotebookLM</h3>
+                        <p class="card-desc">Cách thiết lập cơ sở tri thức chống ảo giác và lập Hợp đồng Dữ liệu (Data Contract)</p>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-card">
+                            <div class="process-num">1</div>
+                            <div class="process-content">
+                                <h4>Đăng nhập & Khởi tạo Môi trường</h4>
+                                <p>Truy cập vào <a href="https://notebooklm.google/" target="_blank" class="link-text">NotebookLM.google</a>. Đăng nhập bằng tài khoản Google cá nhân. Click vào nút <strong>"Tạo Notebook mới" (Create new notebook)</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">2</div>
+                            <div class="process-content">
+                                <h4>Nạp Tri thức Nghiệp vụ (Upload Sources)</h4>
+                                <p>Tại bảng nạp nguồn dữ liệu, tải lên 2 file thô từ thư mục máy tính của bạn:</p>
+                                <ul style="padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                    <li>Tài liệu quy tắc SLA: <a href="session2_notebooklm/logistics_business_rules.md" class="link-text">session2_notebooklm/logistics_business_rules.md</a></li>
+                                    <li>Tài liệu từ điển cột: <a href="session2_notebooklm/data_dictionary.md" class="link-text">session2_notebooklm/data_dictionary.md</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">3</div>
+                            <div class="process-content">
+                                <h4>Sinh Hợp đồng Dữ liệu (Generate Data Contract)</h4>
+                                <p>Học viên nhập prompt sau vào ô Chat của NotebookLM để tạo đặc tả kỹ thuật:</p>
+                                <pre><code>Dựa trên file data_dictionary.md và logistics_business_rules.md, hãy tạo một Data Contract chuẩn Markdown quy định cụ thể định dạng và kiểu làm sạch dữ liệu cho các trường rating (phải nằm trong khoảng 1-5), delay_days (không được phép âm) và email (bắt buộc che PII).</code></pre>
+                                <p>Bấm Lưu câu trả lời này vào <strong>Ghi chú (Notepad)</strong> và xuất file dưới tên <code>schema_contract.md</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">4</div>
+                            <div class="process-content">
+                                <h4>Tùy chỉnh Audio Overview & Deep Research</h4>
+                                <p>Mở góc trên bên phải (Notebook Guide), click <strong>Generate</strong> dưới Audio Overview. Bấm <strong>Customize</strong> và điền Directive: <em>"Tập trung phân tích các điều khoản phạt tài chính khi giao hàng chậm trễ quá 3 ngày"</em>. Chạy thử Deep Research với từ khóa: <em>"Standard logistics KPIs benchmarks for B2B OTIF (On-Time In-Full)"</em>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: COLAB -->
+            <div id="tab-colab" class="content-tab">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">🐍 Session 3: Thực hành Prototyping trên Google Colab</h3>
+                        <p class="card-desc">Test môi trường và chạy file code thử nghiệm để phát hiện bug nghiệp vụ & lỗ hổng bảo mật</p>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-card">
+                            <div class="process-num">1</div>
+                            <div class="process-content">
+                                <h4>Khởi tạo và Chạy Test Môi trường (Pre-work)</h4>
+                                <p>Truy cập vào <a href="https://colab.research.google.com/" target="_blank" class="link-text">Google Colab</a>. Chọn <strong>Upload</strong> và tải lên file test môi trường: <a href="session3_colab/run_test_env.ipynb" class="link-text">session3_colab/run_test_env.ipynb</a>. Chạy các cell để verify thư viện và cấu hình Secrets API Key an toàn.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">2</div>
+                            <div class="process-content">
+                                <h4>Tải và Thực thi mã nguồn lỗi (Live Lab)</h4>
+                                <p>Mở file code dirty monolith của khóa học: <a href="session3_colab/logistics_monolith_dirty.ipynb" class="link-text">session3_colab/logistics_monolith_dirty.ipynb</a> trên Colab. Học viên thực hành chạy tuần tự các cell và phát hiện các lỗi nghiêm trọng sau:</p>
+                                
+                                <ul style="padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <li>
+                                        <strong>Lỗi tính toán CSAT</strong>: Xem điểm trung bình CSAT của các đối tác bị lệch do không loại trừ điểm rating <code>-99</code> và <code>99</code>.
+                                    </li>
+                                    <li>
+                                        <strong>Crash Phân tích Cảm xúc (Sentiment)</strong>: Chạy cell Phân tích cảm xúc và quan sát lỗi crash khi gặp đơn hàng trống:
+                                        <pre style="margin-top: 0.25rem; padding: 0.5rem;"><code><span class="error-tag">AttributeError: 'float' object has no attribute 'lower'</span></code></pre>
+                                    </li>
+                                    <li>
+                                        <strong>Tấn công thử nghiệm SQL Injection</strong>: Chạy ô nhập mã khách hàng. Nhập chuỗi độc hại: <code class="text-accent">' OR '1'='1</code> và quan sát cơ sở dữ liệu rò rỉ toàn bộ thông tin vận đơn của các doanh nghiệp khác.
+                                    </li>
+                                    <li>
+                                        <strong>Rò rỉ PII</strong>: Quan sát log terminal in email khách hàng dạng thô không mã hóa.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: AGENT -->
+            <div id="tab-agent" class="content-tab">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">🤖 Session 4: Tự động hóa Agentic SDLC với Antigravity</h3>
+                        <p class="card-desc">Giảng viên live-demo điều phối AI Agent tự cấu hình, chia tách module, tự viết test và sửa lỗi bảo mật</p>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-card">
+                            <div class="process-num">1</div>
+                            <div class="process-content">
+                                <h4>Thiết lập Cấu hình Quy chuẩn cho Agent (Rules Setup)</h4>
+                                <p>Cả lớp cùng thảo luận để điền các yêu cầu lập trình và bảo mật vào file <a href="session4_antigravity/custom_instructions.txt" class="link-text">session4_antigravity/custom_instructions.txt</a> (Ví dụ: che email dạng PII, cấm cộng chuỗi SQL, bắt buộc viết code sạch PEP8 và viết tài liệu hướng dẫn).</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">2</div>
+                            <div class="process-content">
+                                <h4>Ra lệnh Tách module Code (Refactoring)</h4>
+                                <p>Giảng viên ra lệnh cho Agent quét file notebook Colab thô sơ và tự động chia tách thành các file module độc lập, chuyên nghiệp:</p>
+                                <ul style="padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                    <li><code>src/ingestion.py</code>: Xử lý làm sạch điểm đánh giá và clamp ngày trễ.</li>
+                                    <li><code>src/sentiment.py</code>: Phân loại cảm xúc logistics.</li>
+                                    <li><code>src/cohorts.py</code>: Xếp hạng Churn Risk dựa trên luật SLA.</li>
+                                    <li><code>src/pipeline.py</code>: Điều phối chạy tổng thể.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">3</div>
+                            <div class="process-content">
+                                <h4>Kích hoạt vòng lặp TDD Tự sửa lỗi (Self-Correction Loop)</h4>
+                                <p>Agent được yêu cầu tự sinh bộ test <code>tests/test_pipeline.py</code> sử dụng thư viện <code>pytest</code>. Giảng viên cố ý tạo bug logic trong code. Agent tự chạy test, đọc log lỗi báo đỏ, tự chẩn đoán nguyên nhân, tự viết lại code và chạy lại đến khi 100% test case chuyển sang màu xanh (Pass).</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">4</div>
+                            <div class="process-content">
+                                <h4>Vá Bảo mật & Kết nối MCP</h4>
+                                <p>Agent quét code vá SQL Injection thành parameterized queries và mã hóa email PII. Cuối cùng, Agent truy vấn trực tiếp cơ sở tri thức trên NotebookLM thông qua giao thức MCP (<code>notebook_query</code>) để kiểm tra xem logic code đã đáp ứng đúng luật SLA Logistics đã thỏa thuận ban đầu chưa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchTab(event, tabId) {
+            // Remove active classes
+            const tabs = document.querySelectorAll('.content-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Set active class
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
