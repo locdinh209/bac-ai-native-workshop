@@ -1,94 +1,69 @@
-# Workshop: AI-Native SDLC for Logistics Data Analytics Pipelines
+# Workshop: Quy Trình AI-Native Grounding & Agentic Reporting
 
 🔗 **Website Xem Hướng Dẫn Trực Tiếp**: [Mở Bản Đồ Thực Hành (Live Web App)](https://raw.githack.com/locdinh209/bac-ai-native-workshop/main/index.html)
 
-Welcome! This repository contains the hands-on materials, mock datasets, and starter code for the **AI-Native SDLC for Data Analytics Pipelines Workshop**. 
+Chào mừng bạn đến với kho lưu trữ học liệu, bộ dữ liệu giả lập và mã nguồn khởi đầu cho chương trình đào tạo **AI-Native Grounding & Agentic Reporting Workshop**.
 
-This workshop is tailored for **Logistics Business Users, PMs, and Operations Analysts**. Its goal is to show you how to transition from fragmented, manual copy-paste prompting (e.g., using ChatGPT or Copilot in isolated tabs) into a **connected, automated, and secure software development lifecycle (SDLC)** powered by **NotebookLM**, **Google Colab**, and **Antigravity**.
-
----
-
-## 🌟 The Paradigm Shift: From Copypasta to Connected Loop
-
-Traditionally, business users use AI chatbots in silos:
-1. Ask ChatGPT to explain some PDF rules.
-2. Copy the code suggestion and paste it manually into a notebook.
-3. When the notebook crashes or leaks credentials, copy-paste the error log back to the chatbot.
-4. Repeat endlessly.
-
-In this workshop, you will learn the **AI-Native SDLC** workflow:
-*   **Step 1: Grounding Spec (NotebookLM)**: Ingest business rules and data models to create a zero-hallucination *Data Contract*.
-*   **Step 2: Prototyping Sandbox (Google Colab)**: Validate logic in a safe, disposable environment using simulated data and Secrets Management.
-*   **Step 3: Agentic Execution (Antigravity)**: Give rules and contracts to an autonomous AI Agent which refactors code, writes tests, patches security, and runs automated loops until it passes quality gates.
-*   **Step 4: Giao thức MCP (Model Context Protocol)**: Connect the tools so the Agent automatically queries specs from NotebookLM and runs prototypes on Colab.
+Chương trình này được thiết kế riêng cho **Tech Leaders, Product Managers (PMs), Business Analysts (BAs), và các đội ngũ Business** của Home Depot. Khóa học giúp bạn chuyển đổi từ việc trò chuyện thủ công, copy-paste rời rạc sang một **quy trình làm việc tự động tích hợp, bảo mật, và neo tri thức (knowledge grounding) vững chắc** được điều phối bởi **NotebookLM**, **Google Colab**, và **Antigravity**.
 
 ---
 
-## 📁 Repository Structure
+## 🌟 Tầm Nhìn Chiến Lược: Từ Chatbot Bị Động sang Tác Tự Tự Hành
 
-We partition the files by session so that you can navigate easily during class:
+Thông thường, nhân viên nghiệp vụ sử dụng AI ở dạng rời rạc (Silos):
+1. Hỏi chatbot để giải thích một file PDF chính sách.
+2. Copy code gợi ý từ chatbot và dán thủ công vào notebook để chạy thử.
+3. Khi code gặp lỗi dữ liệu hoặc rò rỉ API keys, lại copy-paste log lỗi ngược lại chatbot.
+4. Lặp lại chu kỳ thủ công vô tận.
+
+Trong workshop này, bạn sẽ làm chủ quy trình **AI-Native SDLC** khép kín:
+*   **Bước 1: Neo tri thức nguồn (NotebookLM)**: Nạp quy tắc nghiệp vụ và từ điển để sinh ra *Data Contract* chuẩn, loại bỏ hoàn toàn ảo giác.
+*   **Bước 2: Môi trường Sandbox An Toàn (Google Colab)**: Kiểm thử, làm sạch dữ liệu, vá lỗi bảo mật (SQL Injection, Prompt Injection) và che thông tin nhạy cảm PII trên Sandbox an toàn.
+*   **Bước 3: Tác tử Tự hành thực thi (Antigravity)**: Giao luật và Data Contract cho AI Agent tự động refactor mã nguồn, viết test suite, và tự sửa lỗi (TDD Loop) đến khi đạt chuẩn.
+*   **Bước 4: Kết nối mở MCP (Model Context Protocol)**: Cho phép tác tử tự động đọc thông số từ NotebookLM qua MCP để biên soạn báo cáo tích hợp vào **LLM-Wiki** dự án.
+
+---
+
+## 📁 Cấu Trúc Repository
+
+Các tệp tài liệu và bài tập thực hành được sắp xếp theo từng phiên học:
 
 ```text
-├── README.md                          # This instruction manual
-├── data/                              # Simulated dataset files
-│   ├── shipment_feedback.csv          # Operational customer ratings and texts
-│   └── client_usage.csv               # B2B client shipment volumes and account status
-├── session2_notebooklm/               # Knowledge base materials for NotebookLM
-│   ├── logistics_business_rules.md   # SLA delivery deadlines and churn parameters
-│   └── data_dictionary.md             # Descriptions of table columns and constraints
-├── session3_colab/                    # Prototyping sandbox
-│   ├── run_test_env.ipynb             # [Pre-work] Check environment and test Colab Secrets
-│   └── logistics_monolith_dirty.ipynb # [In-class] Mon monolithic prototype with bugs & security holes
-└── session4_antigravity/              # AI Agent workspace
-    ├── custom_instructions.txt        # Coding and security rules for the Agent
-    └── schema_contract.md             # The target data contract generated in Session 2
+├── README.md                          # Cẩm nang hướng dẫn tổng quan này
+├── data/                              # Bộ dữ liệu giả lập
+│   └── raw_market_data.csv            # Dữ liệu khảo sát khách hàng B2B thô (PII & lỗi)
+├── session2_notebooklm/               # Nguồn tri thức nạp vào NotebookLM
+│   ├── strategic_business_rules.md    # Luật phân loại rủi ro churn và quy chuẩn viết báo cáo
+│   └── data_dictionary.md             # Từ điển định nghĩa các trường dữ liệu
+├── session3_colab/                    # Sổ tay thực hành kiểm thử
+│   ├── run_test_env.ipynb             # [Pre-work] Chạy kiểm tra môi trường và Secrets
+│   ├── student_security_sandbox.ipynb # [In-class] Bài thực hành dành cho học viên (chứa # TODO)
+│   └── instructor_security_sandbox_solution.ipynb # Bản lời giải chi tiết dành cho giảng viên
+├── session4_antigravity/              # Không gian làm việc của Tác tử AI (Antigravity)
+│   ├── custom_instructions.txt        # Hiến pháp quy định viết code và bảo mật cho Agent
+│   ├── schema_contract.md             # Hợp đồng dữ liệu được sinh tự động từ Session 2
+│   ├── mcp_scenario_readme.md         # Hướng dẫn chạy các kịch bản kết nối MCP
+│   ├── run_mcp_grounding.py           # Kịch bản 1: Tạo notebook và trích xuất Data Contract
+│   ├── run_mcp_infographic.py         # Kịch bản 2: Sinh ảnh đồ họa phân tích từ NotebookLM
+│   └── run_mcp_strategic_report.py    # Kịch bản 3: Sinh báo cáo, kiểm duyệt & đẩy vào Wiki
+└── wiki/                              # Cấu trúc LLM-Wiki lưu trữ bộ nhớ dự án
+    ├── SCHEMA.md                      # Quy chuẩn cấu trúc wiki liên kết chéo
+    ├── index.md                       # Mục lục các trang tri thức dự án
+    └── log.md                         # Nhật ký lưu vết cập nhật
 ```
 
 ---
 
-## 🛠️ Setup Instructions (Pre-work)
+## 🛠️ Hướng Dẫn Chuẩn Bị Trước Buổi Học (Pre-work)
 
-Please complete these steps before the workshop starts:
+Vui lòng hoàn thành các bước sau trước khi tham gia lớp học:
 
-1.  **Clone this Repository**:
+1.  **Clone Repository này**:
     ```bash
     git clone https://github.com/locdinh209/bac-ai-native-workshop.git
     cd bac-ai-native-workshop
     ```
-2.  **Verify Google Accounts**: Ensure you have active Google accounts to use Google Colab and NotebookLM.
-3.  **Run Pre-work Notebook**:
-    *   Upload `session3_colab/run_test_env.ipynb` to [Google Colab](https://colab.research.google.com/).
-    *   Follow the instructions in the notebook to load libraries and test the **Colab Secrets Manager** (key icon).
-
----
-
-## 📖 Session Outline
-
-### 🕒 Session 1: Think about AI Today (30m)
-*   **Topic**: The AI Autonomy Spectrum (Passive Chat → Assistive Copilot → Agentic Executer → Autonomous Producer).
-*   **Concept**: Transitioning from copy-paste manual hacking to agentic workflows.
-
-### 🕒 Session 2: Knowledge Base with NotebookLM (1.0h)
-*   **Ingest**: Upload files in `session2_notebooklm/` to a new NotebookLM workspace.
-*   **Activities**:
-    1. Query NotebookLM to find conflicts between business SLA terms and database fields.
-    2. Write a prompt to generate a structured Markdown **Data Contract** mapping column cleaning parameters.
-    3. Generate a customized **Audio Overview** briefing focusing on SLA penalization risks.
-    4. Run **Deep Research** on standard logistics KPIs.
-
-### 🕒 Session 3: Coding Sandbox with Google Colab (1.5h)
-*   **Ingest**: Open `session3_colab/logistics_monolith_dirty.ipynb` in Colab.
-*   **Activities**:
-    1. Run basic Pandas cleaning and keyword-based sentiment filters.
-    2. Spot bugs: Notice how out-of-bounds ratings (`-99`) and NaNs distort CSAT and crash text parsing.
-    3. **SQL Injection Exploitation Lab**: Run a simulated search cell. Pass `' OR '1'='1` to exploit string formatting and witness a data breach.
-    4. **Memory Profiling**: Check RAM/VRAM resource usage and implement `gc.collect()`.
-    5. **API Key Security**: Secure credentials using `google.colab.userdata`.
-
-### 🕒 Session 4: Agentic AI with Antigravity (3.0h)
-*   **Activities (Live Demo & Supervision)**:
-    1. Define custom coding parameters in `custom_instructions.txt`.
-    2. Command the Antigravity Agent to refactor the monolithic Colab script into modular modules (`ingestion.py`, `sentiment.py`, `cohorts.py`, `pipeline.py`).
-    3. Run the **TDD Self-Correction Loop**: Watch the Agent write `pytest` suites, execute them, encounter error logs, and automatically self-correct the Python files until 100% of tests pass.
-    4. Watch the Agent patch SQL injection holes and scrub customer PII.
-    5. MCP Orchestration: The Agent queries NotebookLM to check if the code logic complies with business SLA policies.
+2.  **Đăng nhập Tài khoản Google**: Đảm bảo bạn có tài khoản Google hoạt động tốt để truy cập Google Colab và NotebookLM.
+3.  **Chạy Notebook Kiểm tra Môi trường**:
+    *   Mở [Google Colab](https://colab.research.google.com/).
+    *   Upload tệp `session3_colab/run_test_env.ipynb` lên Colab và chạy thử toàn bộ để kiểm tra quyền truy cập **Colab Secrets Manager** (biểu tượng chiếc Chìa khóa).

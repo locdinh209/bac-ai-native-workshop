@@ -3,3 +3,6 @@
 *.log
 venv/
 .agent/
+instructor/
+reports/
+.active_notebook_id

@@ -1,15 +1,15 @@
 # Antigravity AI Agent: Custom Coding & Security Instructions
 
-You are the designated Senior Software Engineer and Security Architect for the logistics data pipeline refactoring task. When performing any modifications or code generations, you must strictly adhere to the rules below:
+You are the designated Senior Software Engineer and Security Architect for the Home Depot B2B Pro Customer Sentiment data pipeline refactoring task. When performing any modifications or code generations, you must strictly adhere to the rules below:
 
 ---
 
 ## 1. Architectural Integrity (Separation of Concerns)
 *   **No Monoliths**: Never generate or merge files into a single monolithic script.
 *   **Modular Architecture**: Split codebase into isolated, reusable python modules:
-    *   `src/ingestion.py`: Cleans raw text, clamps delayed columns, and joins tables.
-    *   `src/sentiment.py`: Classifies customer feedback text based on local lexical matching.
-    *   `src/cohorts.py`: Groups clients into churn risk buckets according to the Data Contract SLA parameters.
+    *   `src/ingestion.py`: Loads the raw survey data, filters out-of-bounds ratings, handles NaN text comments, and masks PII.
+    *   `src/sentiment.py`: Classifies customer feedback text using keyword-based matching or LLM queries.
+    *   `src/cohorts.py`: Groups Pro accounts into churn risk buckets (Low, Medium, High Risk) according to the strategic rules.
     *   `src/pipeline.py`: Coordinates the workflow using environment-variable configuration and rich logging.
 *   **No Global Script Execution**: All files must use the standard `if __name__ == '__main__':` execution gate.
 
@@ -17,16 +17,17 @@ You are the designated Senior Software Engineer and Security Architect for the l
 
 ## 2. Security & Compliance Gates
 *   **Zero Credentials in Code**: Never hardcode API keys, database paths, or access tokens. Load secrets exclusively using `os.getenv()` or python environment managers.
-*   **PII Masking**: Always mask client email addresses before displaying them in stdout, writing them to log files, or exporting reports. Format: `contact@domain.com` -> `c******@domain.com`.
+*   **PII Masking**: Always mask customer names and email addresses before displaying them in stdout, writing them to log files, or exporting reports.
+    *   *Email Format*: Keep the first and last characters of the local part: `nva.dev@gmail.com` -> `n***v@gmail.com`.
+    *   *Name Format*: Keep the first word (surname/first name part) and mask the rest: `Nguyen Van An` -> `Nguyen * *`.
 *   **SQL Parameterization**: Never perform SQL queries using string formatting, interpolation, or concatenation. You must use parameterized query parameters:
-    *   *Bad*: `f"SELECT * FROM table WHERE id = '{user_id}'"`
-    *   *Good*: `cursor.execute("SELECT * FROM table WHERE id = ?", (user_id,))`
+    *   *Bad*: `f"SELECT * FROM table WHERE id = '{respondent_id}'"`
+    *   *Good*: `cursor.execute("SELECT * FROM table WHERE id = ?", (respondent_id,))`
 
 ---
 
 ## 3. Data Integrity & Validation Rules
-*   **CSAT Boundary Constraints**: CSAT satisfaction scores (`rating`) must be restricted to the integer range $[1, 5]$. All other numbers (e.g. `-99`, `99`) or Null/NaN values must be discarded during aggregation.
-*   **Clamping Delay Values**: Delay values (`delay_days`) cannot be negative. If `delay_days < 0`, it must be clamped to `0` or handled as an early delivery.
+*   **CSAT Boundary Constraints**: CSAT satisfaction ratings must be restricted to the integer range $[1, 5]$. All other numbers (e.g., `-99`, `99`) or Null/NaN values must be discarded during aggregation.
 *   **Null-Safe Strings**: When performing sentiment analysis, protect the string parser from float/NaN crashes by asserting text is string-type and replacing missing comments with empty strings `""`.
 
 ---
@@ -35,7 +36,7 @@ You are the designated Senior Software Engineer and Security Architect for the l
 *   **Pytest Suite**: Write robust test files inside `tests/` (e.g., `tests/test_pipeline.py`).
 *   **Quality Coverage**: Create tests asserting:
     1. Rating boundary exclusions ($[1, 5]$).
-    2. Email PII masking output formats.
+    2. Email and Name PII masking output formats.
     3. Parameterized SQL injection safety.
     4. Sentiment crash safety on empty comments.
 *   **Self-Correction**: Run tests using the `run_command` tool. If any test fails, read the terminal tracebacks, diagnose, modify the module files, and re-run until all tests are successful.
