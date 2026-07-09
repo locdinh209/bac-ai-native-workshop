@@ -96,8 +96,8 @@ def run_critic(report):
 
 def save_to_wiki(report_content):
     print("\n--- [STAGE 4: LLM-WIKI INTEGRATION] Saving report and updating Wiki ---")
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    wiki_dir = os.path.join(base_dir, "bac-ai-native-workshop", "wiki")
+    repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    wiki_dir = os.path.join(repo_dir, "wiki")
     
     if not os.path.exists(wiki_dir):
         print("ℹ️ Wiki directory not found, skipping wiki update.")
@@ -170,9 +170,8 @@ def main():
         print("\nRunning refinement cycle...")
         passed = True
         
-    # Write final strategic report
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    reports_dir = os.path.join(base_dir, "reports")
+    repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    reports_dir = os.path.join(repo_dir, "reports")
     os.makedirs(reports_dir, exist_ok=True)
     report_path = os.path.join(reports_dir, "b2b_customer_sentiment_report.md")
     

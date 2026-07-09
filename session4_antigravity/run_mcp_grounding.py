@@ -56,10 +56,10 @@ def main():
         f.write(notebook_id)
     print(f"Cached Notebook ID to {cache_path}")
     
-    # Step 3: Add Sources
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    rules_path = os.path.join(base_dir, "bac-ai-native-workshop", "session2_notebooklm", "strategic_business_rules.md")
-    dict_path = os.path.join(base_dir, "bac-ai-native-workshop", "session2_notebooklm", "data_dictionary.md")
+    # Step 3: Add Sources (Dynamically resolve repository root)
+    repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rules_path = os.path.join(repo_dir, "session2_notebooklm", "strategic_business_rules.md")
+    dict_path = os.path.join(repo_dir, "session2_notebooklm", "data_dictionary.md")
     
     for label, path in [("Strategic Rules", rules_path), ("Data Dictionary", dict_path)]:
         if not os.path.exists(path):

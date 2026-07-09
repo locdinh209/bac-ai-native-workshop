@@ -80,8 +80,8 @@ def main():
         time.sleep(15)
         
     # Step 3: Download the visual artifact
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    reports_dir = os.path.join(base_dir, "reports")
+    repo_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    reports_dir = os.path.join(repo_dir, "reports")
     os.makedirs(reports_dir, exist_ok=True)
     output_path = os.path.join(reports_dir, "customer_sentiment_infographic.png")
     
