@@ -402,7 +402,10 @@
                     <span class="brand-subtitle">AI-Native Grounding & Reporting Guide</span>
                 </div>
                 <ul class="nav-menu">
-                    <li class="nav-item active" onclick="switchTab(event, 'tab-overview')">
+                    <li class="nav-item active" onclick="switchTab(event, 'tab-setup')">
+                        <span class="nav-icon">⚙️</span> 0. Cài đặt & Đăng nhập
+                    </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-overview')">
                         <span class="nav-icon">📊</span> 1. Tổng quan & Strategic Rules
                     </li>
                     <li class="nav-item" onclick="switchTab(event, 'tab-spec')">
@@ -437,8 +440,120 @@
                 <p class="subtitle">Bản đồ kết nối dữ liệu thô, luật bảo mật và các bước thực hành từng công cụ</p>
             </section>
 
+            <!-- TAB 0: SETUP & LOGIN -->
+            <div id="tab-setup" class="content-tab active">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">⚙️ Hướng dẫn Cài đặt & Đăng nhập</h3>
+                        <p class="card-desc">Chuẩn bị tài khoản và môi trường thực hành cho cả 3 ứng dụng trên máy cá nhân</p>
+                    </div>
+
+                    <!-- WARNING FOR CHROME & GOOGLE ACCOUNT -->
+                    <div style="margin-bottom: 1.5rem; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 1.25rem; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                        <h4 style="color: var(--accent-red); font-size: 1rem; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            ⚠️ Yêu cầu bắt buộc về Trình duyệt & Tài khoản:
+                        </h4>
+                        <p style="color: var(--text-primary); line-height: 1.5;">
+                            Học viên <b>bắt buộc</b> phải cài đặt trình duyệt <b>Google Chrome</b> và đăng nhập tài khoản Google (tài khoản sử dụng NotebookLM) trên Chrome này. 
+                            Công cụ CLI <code>nlm</code> khi xác thực sẽ tự động đồng bộ hóa cookies đăng nhập trực tiếp từ profile Google Chrome để mở cổng kết nối MCP cục bộ.
+                        </p>
+                    </div>
+
+                    <div class="process-steps">
+                        <div class="process-card">
+                            <div class="process-num">1</div>
+                            <div class="process-content">
+                                <h4>Google NotebookLM (Trực tuyến)</h4>
+                                <p>1. Đăng nhập vào tài khoản Google cá nhân hoặc doanh nghiệp của bạn.</p>
+                                <p>2. Truy cập <a href="https://notebooklm.google.com/" target="_blank" class="link-text">Google NotebookLM</a>.</p>
+                                <p>3. Trong Session 2, bạn sẽ nạp 2 file tri thức nền: <a href="session2_notebooklm/strategic_business_rules.md" class="link-text">strategic_business_rules.md</a> và <a href="session2_notebooklm/data_dictionary.md" class="link-text">data_dictionary.md</a> để tạo cơ sở tri thức SSOT.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">2</div>
+                            <div class="process-content">
+                                <h4>Google Colab Sandbox (Trực tuyến)</h4>
+                                <p>1. Truy cập <a href="https://colab.research.google.com/" target="_blank" class="link-text">Google Colab</a> và đăng nhập với cùng tài khoản Google.</p>
+                                <p>2. Mở file <a href="session3_colab/student_security_sandbox.ipynb" class="link-text">session3_colab/student_security_sandbox.ipynb</a>.</p>
+                                <p>3. Để sử dụng API Keys hoặc cấu hình ẩn danh, nhấp vào biểu tượng chiếc Chìa khóa (Secrets) ở thanh bên trái của Colab để khai báo các biến môi trường an toàn.</p>
+                            </div>
+                        </div>
+
+                        <div class="process-card">
+                            <div class="process-num">3</div>
+                            <div class="process-content">
+                                <h4>Antigravity & MCP Client (Cục bộ trên máy tính)</h4>
+                                <p>Để chạy các kịch bản Tác tử AI kết nối NotebookLM qua MCP, hãy thiết lập môi trường Python trên máy cá nhân:</p>
+                                
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">a. Clone kho lưu trữ & Vào thư mục dự án:</h5>
+                                <pre><code>git clone https://github.com/locdinh209/bac-ai-native-workshop.git
+cd bac-ai-native-workshop</code></pre>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">b. Khởi tạo & Kích hoạt Môi trường ảo (Virtual Env):</h5>
+                                <p>• <b>macOS / Linux:</b></p>
+                                <pre><code>python3 -m venv venv
+source venv/bin/activate</code></pre>
+                                <p>• <b>Windows (Command Prompt):</b></p>
+                                <pre><code>python -m venv venv
+venv\Scripts\activate</code></pre>
+                                <p>• <b>Windows (PowerShell):</b></p>
+                                <pre><code>python -m venv venv
+.\venv\Scripts\activate</code></pre>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">c. Cài đặt các thư viện bổ trợ:</h5>
+                                <pre><code>pip install -r requirements.txt
+pip install uv</code></pre>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">d. Xác thực Đăng nhập Google để bật cổng MCP:</h5>
+                                <p>Đảm bảo bạn đã đăng nhập tài khoản Google trên trình duyệt <b>Google Chrome</b>, sau đó chạy lệnh sau:</p>
+                                <pre><code>uvx --from notebooklm-mcp-cli nlm login</code></pre>
+                                <p>Nếu gặp lỗi hoặc sử dụng trình duyệt khác, bạn có thể đăng nhập bằng chế độ thủ công:</p>
+                                <pre><code>uvx --from notebooklm-mcp-cli nlm login -m</code></pre>
+                                <p>Kiểm tra trạng thái đăng nhập để chắc chắn kết nối thành công:</p>
+                                <pre><code>uvx --from notebooklm-mcp-cli nlm doctor</code></pre>
+                                <p><i>Yêu cầu: Dòng "Cookies: present" báo trạng thái hợp lệ.</i></p>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">e. Chạy thử kiểm thử liên kết (Integration Test):</h5>
+                                <pre><code>./venv/bin/python -m pytest tests/test_notebooklm_mcp_integration.py</code></pre>
+                                <p>Màn hình báo <b>3 passed</b> màu xanh nghĩa là môi trường của bạn đã cấu hình hoàn chỉnh!</p>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">f. Cài đặt tích hợp bộ MCP Server (Cursor, Windsurf, Gemini, etc.):</h5>
+                                <p>Đăng ký cổng kết nối NotebookLM MCP vào trình chỉnh sửa mã nguồn hoặc AI assistant của bạn:</p>
+                                <pre><code># Cho Cursor editor
+uvx --from notebooklm-mcp-cli nlm setup add cursor
+
+# Cho Windsurf editor
+uvx --from notebooklm-mcp-cli nlm setup add windsurf
+
+# Cho Gemini CLI
+uvx --from notebooklm-mcp-cli nlm setup add gemini
+
+# Cho Antigravity AI IDE
+uvx --from notebooklm-mcp-cli nlm setup add antigravity</code></pre>
+                                <p>Kiểm tra trạng thái cấu hình của các IDE bằng lệnh:</p>
+                                <pre><code>uvx --from notebooklm-mcp-cli nlm setup list</code></pre>
+
+                                <h5 style="margin-top: 0.5rem; color: var(--accent-orange); font-size: 0.9rem;">g. Cài đặt Skill NotebookLM làm ví dụ mẫu cho Agent:</h5>
+                                <p>Cài đặt gói kỹ năng giúp AI Agent hiểu sâu và tự động hóa các tác vụ nghiên cứu/báo cáo của NotebookLM:</p>
+                                <pre><code># Cho Antigravity Agent
+uvx --from notebooklm-mcp-cli nlm skill install antigravity
+
+# Cho Cursor AI editor
+uvx --from notebooklm-mcp-cli nlm skill install cursor
+
+# Cho Claude Code CLI
+uvx --from notebooklm-mcp-cli nlm skill install claude-code</code></pre>
+                                <p>Kiểm tra các skill đã cài đặt:</p>
+                                <pre><code>uvx --from notebooklm-mcp-cli nlm skill list</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- TAB 1: OVERVIEW -->
-            <div id="tab-overview" class="content-tab active">
+            <div id="tab-overview" class="content-tab">
                 <div class="glass-card">
                     <div class="card-header-group">
                         <h3 class="card-title">📊 Bài toán Customer Sentiment & Churn Risk</h3>
@@ -619,48 +734,59 @@
                 <div class="glass-card">
                     <div class="card-header-group">
                         <h3 class="card-title">🧠 Session 2: Thực hành Grounding & Quản lý tri thức nghiệp vụ trên NotebookLM</h3>
-                        <p class="card-desc">Thiết lập cơ sở tri thức chuẩn (SSOT) chống ảo giác, thiết kế Data Contract và Audio Overview</p>
+                        <p class="card-desc">Nghiên cứu trường hợp chiến lược Home Depot (42 nguồn tài liệu) và trích xuất tri thức chất lượng</p>
                     </div>
 
                     <div class="process-steps">
                         <div class="process-card">
                             <div class="process-num">1</div>
                             <div class="process-content">
-                                <h4>Đăng nhập & Khởi tạo Môi trường</h4>
-                                <p>Truy cập vào <a href="https://notebooklm.google/" target="_blank" class="link-text">NotebookLM.google</a>. Đăng nhập bằng tài khoản Google. Click vào nút <strong>"Tạo Notebook mới" (Create new notebook)</strong>.</p>
+                                <h4>Khám phá Notebook Tri thức Chiến lược</h4>
+                                <p>Học viên mở trực tiếp notebook chia sẻ của doanh nghiệp: <a href="https://notebooklm.google.com/notebook/a6879cfc-14e2-4405-b68d-9b998387f8b1" target="_blank" class="link-text">Home Depot - Xu Hướng Phát Triển Tương Lai & Chiến Lược</a>.</p>
+                                <p>Xác nhận notebook chứa 42 nguồn tài liệu bao gồm báo cáo thường niên, thông tin sáp nhập SRS, hợp tác AI Agentic với Google Cloud, phân tích tài chính đối thủ Lowe's và báo cáo phát triển bền vững.</p>
                             </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">2</div>
                             <div class="process-content">
-                                <h4>Nạp Tri thức Nghiệp vụ (Upload Sources)</h4>
-                                <p>Tại bảng nạp nguồn dữ liệu, tải lên các tài liệu nghiệp vụ từ thư mục máy tính của bạn:</p>
-                                <ul style="padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
-                                    <li>Tài liệu quy chuẩn Home Depot: <a href="session2_notebooklm/strategic_business_rules.md" class="link-text">session2_notebooklm/strategic_business_rules.md</a></li>
-                                    <li>Tài liệu từ điển cột: <a href="session2_notebooklm/data_dictionary.md" class="link-text">session2_notebooklm/data_dictionary.md</a></li>
+                                <h4>Source Grounding & Deep Research Agent</h4>
+                                <p>Thực hành đặt câu hỏi để trích xuất tri thức cốt lõi. Chạy thử <b>Deep Research</b> trên NotebookLM với các truy vấn chuyên sâu:</p>
+                                <ul style="padding-left: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                                    <li><em>"Phân tích cách Home Depot kết hợp chiến lược 'Winning the Pro' và mua lại SRS Distribution để củng cố thị trường."</em></li>
+                                    <li><em>"So sánh chi tiết chính sách cổ tức và chiến lược phát triển bền vững giữa Home Depot và Lowe's."</em></li>
                                 </ul>
-                             </div>
+                            </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">3</div>
                             <div class="process-content">
-                                <h4>Sinh Hợp đồng Dữ liệu (Generate Data Contract)</h4>
-                                <p>Nhập prompt sau vào ô Chat của NotebookLM để tạo đặc tả kỹ thuật chuẩn:</p>
-                                <pre><code>Dựa trên file data_dictionary.md và strategic_business_rules.md, hãy tạo một Data Contract chuẩn Markdown quy định cụ thể định dạng và kiểu làm sạch dữ liệu cho các trường rating (phải nằm trong khoảng 1-5), email và name (bắt buộc che PII), và xử lý phản hồi rỗng (feedback_text).</code></pre>
-                                <p>Bấm Lưu câu trả lời này vào <strong>Ghi chú (Notepad)</strong> và xuất file dưới tên <code>schema_contract.md</code>.</p>
+                                <h4>Trích xuất Data Contract & Định hướng Quy tắc Nghiệp vụ</h4>
+                                <p>Từ tri thức đã nạp, tạo ra một bản đặc tả Markdown làm sạch dữ liệu B2B Pro bằng cách chat với NotebookLM:</p>
+                                <pre><code>Dựa trên các tài liệu về Pro Accounts, hãy sinh Data Contract chuẩn quy định cách làm sạch CSAT rating (1-5), xử lý NaN và ẩn danh thông tin email/tên nhà thầu để làm cơ sở cho Agent lập trình.</code></pre>
+                                <p>Lưu đặc tả này thành ghi chú <code>schema_contract.md</code> làm dữ liệu đầu vào cho bước tích hợp Agentic sau.</p>
                             </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">4</div>
                             <div class="process-content">
-                                <h4>Tùy chỉnh Audio Overview & Deep Research</h4>
-                                <p>Mở góc trên bên phải (Notebook Guide), click <strong>Generate</strong> dưới Audio Overview. Bấm <strong>Customize</strong> và điền Directive: <em>"Tập trung thảo luận sâu về ảnh hưởng của trải nghiệm giao nhận và rủi ro churn của đối tác nhà thầu Pro"</em>. Chạy thử Deep Research với từ khóa: <em>"B2B contractor loyalty programs and customer retention best practices in home improvement retail"</em>.</p>
+                                <h4>Tạo Audio Overview & Studio Artifacts</h4>
+                                <p>Mở Notebook Guide, chọn **Customize** dưới Audio Overview và nhập Directive: <em>"Thảo luận sâu sắc về việc Home Depot chuyển đổi từ bán lẻ truyền thống sang mô hình cung ứng công nghệ cao 'Supply House' và vai trò của Agentic AI"</em>. Bấm Generate để nghe bản Podcast tóm tắt.</p>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- COFFEE BREAK 1 -->
+                <div class="glass-card" style="border-color: rgba(167, 139, 250, 0.25); background: rgba(167, 139, 250, 0.05); margin-top: 1.5rem;">
+                    <h4 style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        ☕ GIẢI LAO SUY NGẪM (Coffee Break - 10 phút)
+                    </h4>
+                    <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">
+                        <b>Câu hỏi suy ngẫm cho các nhóm:</b> <em>"Nếu NotebookLM có thể tự động đọc hiểu và kết nối chéo thông tin từ 42 nguồn tài liệu dày hàng trăm trang chỉ trong 10 giây để trả lời bất kỳ câu hỏi nào, thì năng lực cạnh tranh cốt lõi của một Business Analyst hay Product Manager lúc này nằm ở đâu?"</em>
+                    </p>
                 </div>
             </div>
 
@@ -697,42 +823,54 @@
                 <div class="glass-card">
                     <div class="card-header-group">
                         <h3 class="card-title">🤖 Session 4: Tự động hóa Agentic với Antigravity</h3>
-                        <p class="card-desc">Điều phối AI Agent tự thiết lập kết nối MCP, tải infographics và biên soạn báo cáo tích hợp Wiki</p>
+                        <p class="card-desc">Điều phối AI Agent tự thiết lập kết nối MCP đến NotebookLM để lấy tri thức chiến lược và tự động biên soạn báo cáo</p>
                     </div>
 
                     <div class="process-steps">
                         <div class="process-card">
                             <div class="process-num">1</div>
                             <div class="process-content">
-                                <h4>Thiết lập Cấu hình Quy chuẩn cho Agent (Rules Setup)</h4>
-                                <p>Thảo luận nhóm để điền các tiêu chuẩn chất lượng tài liệu và quy chuẩn hành văn vào file <a href="session4_antigravity/custom_instructions.txt" class="link-text">session4_antigravity/custom_instructions.txt</a> (Ví dụ: quy chuẩn che email PII, yêu cầu viết code dạng mô-đun và chạy bộ test pytest tự động).</p>
+                                <h4>Thiết lập Cấu hiến pháp cho Agent (Rules Setup)</h4>
+                                <p>Học viên mở file cấu hình <a href="session4_antigravity/custom_instructions.txt" class="link-text">session4_antigravity/custom_instructions.txt</a> trên máy tính cá nhân. Bổ sung các luật quy chuẩn viết báo cáo chiến lược Home Depot (Executive Style, cấu trúc 4 phần, che giấu email/tên PII của Pro Contractors, và yêu cầu chạy bộ kiểm thử pytest tự động).</p>
                             </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">2</div>
                             <div class="process-content">
-                                <h4>Đồng bộ hóa Tác tử qua cổng kết nối MCP</h4>
-                                <p>Agent Antigravity kết nối trực tiếp với cơ sở tri thức NotebookLM của doanh nghiệp bằng lệnh <code>notebook_query</code> để đọc các thông số quy chuẩn về Churn Risk và Hợp đồng Dữ liệu đã cam kết.</p>
+                                <h4>Đồng bộ hóa Tri thức Chiến lược qua cổng kết nối MCP</h4>
+                                <p>Agent Antigravity sử dụng giao thức MCP để kết nối trực tiếp với notebook <code style="color: var(--accent-orange);">Home Depot - Xu Hướng Phát Triển Tương Lai & Chiến Lược</code> bằng ID <code>a6879cfc-14e2-4405-b68d-9b998387f8b1</code>. Agent tự động truy vấn chéo các thông tin về sáp nhập SRS, đối thủ Lowe's và AI-Blueprint Takeoffs.</p>
                             </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">3</div>
                             <div class="process-content">
-                                <h4>Biên soạn báo cáo & Vòng lặp Tự sửa lỗi (TDD Loop)</h4>
-                                <p>Agent tự động phân tách code thành các module cấu trúc: <code>src/ingestion.py</code> (lọc rating biên, che email PII), <code>src/sentiment.py</code>, <code>src/cohorts.py</code>, và <code>src/pipeline.py</code>. Đồng thời Agent tự viết test suite và chạy vòng lặp TDD (Pytest) tự chẩn đoán và vá lỗi cho đến khi 100% test case xanh.</p>
+                                <h4>Chạy Agent & Vòng lặp Generator-Critic tự sửa lỗi</h4>
+                                <p>Học viên chạy script điều phối trên máy mình:</p>
+                                <pre><code>python session4_antigravity/run_mcp_strategic_report.py</code></pre>
+                                <p>Quan sát Agent đóng vai trò <strong>Generator</strong> soạn thảo báo cáo chiến lược và <strong>Critic</strong> tự động kiểm duyệt báo cáo dựa trên thang điểm OPI, GI. Nếu phát hiện rò rỉ email PII hoặc thiếu số liệu từ 42 nguồn, Agent tự động phân tích logs và sửa đổi lại báo cáo.</p>
                             </div>
                         </div>
 
                         <div class="process-card">
                             <div class="process-num">4</div>
                             <div class="process-content">
-                                <h4>Generator-Critic & LLM-Wiki Integration</h4>
-                                <p>Agent đóng hai vai trò: <strong>Generator</strong> soạn thảo báo cáo chiến lược Home Depot và nhúng infographic tải từ NotebookLM; <strong>Critic</strong> tự thẩm định chất lượng báo cáo theo thang điểm OPI, GI, HDSI, AV. Sau khi hoàn thiện, Agent tự động lưu trữ báo cáo vào thư mục <code>wiki/strategic-reports/</code>, cập nhật liên kết vào <code>wiki/index.md</code> và ghi lại nhật ký <code>wiki/log.md</code>.</p>
+                                <h4>Tự động hóa LLM-Wiki & Xuất bản Ấn phẩm</h4>
+                                <p>Sau khi báo cáo vượt qua các chỉ số chất lượng, Agent tự động ghi nhận báo cáo hoàn thiện vào thư mục <code>reports/</code>, đồng thời liên kết chéo vào cơ sở kiến thức <code>wiki/index.md</code> và cập nhật lịch sử thay đổi <code>wiki/log.md</code> để lưu giữ bộ nhớ dự án lâu dài.</p>
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- COFFEE BREAK 2 -->
+                <div class="glass-card" style="border-color: rgba(167, 139, 250, 0.25); background: rgba(167, 139, 250, 0.05); margin-top: 1.5rem;">
+                    <h4 style="color: var(--accent-purple); font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        ☕ GIẢI LAO SUY NGẪM (Coffee Break - 10 phút)
+                    </h4>
+                    <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">
+                        <b>Câu hỏi suy ngẫm cho các nhóm:</b> <em>"Khi một Tác tử AI tự động thực hiện từ khâu đọc hiểu tài liệu, lập trình mã nguồn, chạy kiểm thử cho đến tự đánh giá bảo mật và sửa đổi báo cáo theo quy tắc bạn đưa ra, bạn cảm nhận vai trò của mình giống như một người viết code nghiệp vụ hay giống như một 'nhà lập pháp' (Legislator) thiết lập luật lệ cho AI hơn?"</em>
+                    </p>
                 </div>
             </div>
         </main>
