@@ -420,6 +420,9 @@
                     <li class="nav-item" onclick="switchTab(event, 'tab-agent')">
                         <span class="nav-icon">🤖</span> 5. Antigravity Agentic
                     </li>
+                    <li class="nav-item" onclick="switchTab(event, 'tab-appendix')">
+                        <span class="nav-icon">📁</span> Phụ lục (Appendix)
+                    </li>
                 </ul>
             </div>
             <div class="sidebar-footer">
@@ -871,6 +874,34 @@ uvx --from notebooklm-mcp-cli nlm skill install claude-code</code></pre>
                     <p style="font-size: 0.9rem; color: var(--text-primary); line-height: 1.5;">
                         <b>Câu hỏi suy ngẫm cho các nhóm:</b> <em>"Khi một Tác tử AI tự động thực hiện từ khâu đọc hiểu tài liệu, lập trình mã nguồn, chạy kiểm thử cho đến tự đánh giá bảo mật và sửa đổi báo cáo theo quy tắc bạn đưa ra, bạn cảm nhận vai trò của mình giống như một người viết code nghiệp vụ hay giống như một 'nhà lập pháp' (Legislator) thiết lập luật lệ cho AI hơn?"</em>
                     </p>
+                </div>
+            </div>
+
+            <!-- TAB 6: APPENDIX -->
+            <div id="tab-appendix" class="content-tab">
+                <div class="glass-card">
+                    <div class="card-header-group">
+                        <h3 class="card-title">📁 Phụ Lục (Appendix) - Kiến Trúc & Sự Tiến Hóa AI</h3>
+                        <p class="card-desc">Các sơ đồ trực quan tóm tắt cấu trúc vận hành của Enterprise AI và luồng tiến hóa của AI Agent</p>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem;">
+                        <div class="glass-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem;">
+                            <h4 style="color: var(--accent-orange); margin-bottom: 0.8rem; font-size: 1.1rem;">Sơ đồ 1: Leading The Agentic Shift: The Three Pillars of Enterprise AI</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                Sơ đồ tổng quan về sự dịch chuyển từ "God Prompt" (câu lệnh cồng kềnh) sang Hệ thống AI Phức hợp (Compound AI Systems) dựa trên 3 trụ cột kỹ thuật cốt lõi: Kỹ nghệ Câu lệnh (Prompt), Kỹ nghệ Ngữ cảnh (Context), và Kỹ nghệ Điều phối hạ tầng (Harness).
+                            </p>
+                            <img src="assets/pillar_enterprise_ai.jpg" alt="Three Pillars of Enterprise AI" style="width: 100%; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+                        </div>
+
+                        <div class="glass-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1rem;">
+                            <h4 style="color: var(--accent-orange); margin-bottom: 0.8rem; font-size: 1.1rem;">Sơ đồ 2: Kỷ Nguyên AI Agent: Sự Tiến Hóa Từ Prompt Đến Loop Engineering</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                                Sơ đồ tiến hóa 4 giai đoạn phát triển năng lực AI: (1) Prompt Engineering tinh chỉnh câu lệnh, (2) Context Engineering tích hợp dữ liệu RAG, (3) Harness Engineering thiết lập khung điều phối (LangGraph, CrewAI), và (4) Loop Engineering thiết lập các vòng lặp tự vận hành (Suy nghĩ - Hành động - Quan sát) tự sửa lỗi.
+                            </p>
+                            <img src="assets/loop_engineering.jpg" alt="Evolution to Loop Engineering" style="width: 100%; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+                        </div>
+                    </div>
                 </div>
             </div>
         </main>
